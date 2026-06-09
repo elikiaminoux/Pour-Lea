@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pour Léa ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff8fb1,#ff4d6d);
+overflow:hidden;
+height:100vh;
+color:white;
+}
+
+.page{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hidden{
+display:none;
+}
+
+h1{
+font-size:4rem;
+margin-bottom:20px;
+}
+
+button{
+padding:15px 35px;
+font-size:1.4rem;
+border:none;
+border-radius:50px;
+cursor:pointer;
+}
+
+#startBtn{
+animation:blink 1s infinite;
+}
+
+@keyframes blink{
+50%{
+transform:scale(1.1);
+opacity:0.6;
+}
+}
+
+#buttons{
+display:flex;
+gap:20px;
+margin-top:30px;
+}
+
+#yes{
+background:#4caf50;
+color:white;
+transition:0.3s;
+}
+
+#no{
+background:#e53935;
+color:white;
+position:relative;
+}
+
+.gallery{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+margin:20px;
+max-width:900px;
+}
+
+.gallery img{
+width:180px;
+height:220px;
+object-fit:cover;
+border-radius:15px;
+box-shadow:0 0 20px rgba(255,255,255,0.5);
+animation:fadeIn 2s forwards;
+opacity:0;
+margin-top:10px;
+}
+
+.gallery img:nth-child(1){animation-delay:0s;}
+.gallery img:nth-child(2){animation-delay:1s;}
+.gallery img:nth-child(3){animation-delay:2s;}
+.gallery img:nth-child(4){animation-delay:3s;}
+.gallery img:nth-child(5){animation-delay:4s;}
+
+@keyframes fadeIn{
+to{
+opacity:1;
+}
+}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:rise 5s linear forwards;
+}
+
+@keyframes rise{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+
+.message{
+max-width:700px;
+font-size:1.3rem;
+line-height:1.8;
+padding:20px;
+}
+</style>
+</head>
+<body>
+
+<div id="page1" class="page">
+<h1>Léa ❤️</h1>
+<button id="startBtn">CLIQUE</button>
+</div>
+
+<div id="page2" class="page hidden">
+<h1>Veux-tu voir la suite ?</h1>
+
+<div id="buttons">
+<button id="yes">Oui ❤️</button>
+<button id="no">Non</button>
+</div>
+</div>
+
+<div id="page3" class="page hidden">
+
+<h1>Joyeux 6 mois mon amour ❤️</h1>
+
+<div class="gallery">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+<img src="photo5.jpg">
+</div>
+
+<div class="message">
+Merci pour ces 6 mois incroyables.<br><br>
+
+Ma vie est parfaite avec toi, tu es vraiment tout pour moi.<br><br>
+
+J'ai hâte de vivre encore plein de moments à tes côtés.<br><br>
+
+Je t'aime ❤️
+</div>
+
+</div>
+
+<script>
+
+const page1=document.getElementById("page1");
+const page2=document.getElementById("page2");
+const page3=document.getElementById("page3");
+
+document.getElementById("startBtn").onclick=()=>{
+page1.classList.add("hidden");
+page2.classList.remove("hidden");
+};
+
+let scale=1;
+
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+
+no.addEventListener("mouseover",()=>{
+
+const x=Math.random()*(window.innerWidth-150);
+const y=Math.random()*(window.innerHeight-100);
+
+no.style.position="absolute";
+no.style.left=x+"px";
+no.style.top=y+"px";
+
+scale+=0.15;
+yes.style.transform=`scale(${scale})`;
+
+});
+
+yes.onclick=()=>{
+
+page2.classList.add("hidden");
+page3.classList.remove("hidden");
+
+setInterval(createHeart,150);
+
+};
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=Math.random()>0.5?"❤️":"Je t'aime";
+
+heart.style.left=
+(Math.random()>0.5?
+Math.random()*150:
+window.innerWidth-(Math.random()*150))
++"px";
+
+heart.style.bottom="0px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+}
+</script>
+
+</body>
+</html>
